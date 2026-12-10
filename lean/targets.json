@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-123909-E243-FuLuoDecoherenceConvexity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every finite-dimensional setup described below, hold the pointer basis, product environment state, and local unitaries fixed. Is the Fu–Luo decoherence measure $D(\\rho\\mid\\Pi,U)=J(\\rho\\circ\\Omega,\\Pi)-J(\\rho,\\Pi)$ convex in the initial system density matrix $\\rho$? Equivalently, the conjecture asserts that for all system density matrices $\\rho,\\sigma$ and every real $t\\in[0,1]$,\n$$D(t\\rho+(1-t)\\sigma\\mid\\Pi,U)\\le tD(\\rho\\mid\\Pi,U)+(1-t)D(\\sigma\\mid\\Pi,U).$$",
+          "title": "Fu–Luo conjecture on convexity of the square-root decoherence measure",
+          "value": "Convexity would bound the decoherence of a mixture by the average decoherence of its constituents under the same interaction."
+        },
+        "zh": {
+          "statement": "对下述每一种有限维设置，固定指针基、环境初始乘积态和各个局域酉算子。Fu–Luo 的退相干度量 $D(\\rho\\mid\\Pi,U)=J(\\rho\\circ\\Omega,\\Pi)-J(\\rho,\\Pi)$ 关于系统初始密度矩阵 $\\rho$ 是凸函数吗？等价地，猜想断言，对任意系统密度矩阵 $\\rho,\\sigma$ 与任意实数 $t\\in[0,1]$，\n$$D(t\\rho+(1-t)\\sigma\\mid\\Pi,U)\\le tD(\\rho\\mid\\Pi,U)+(1-t)D(\\sigma\\mid\\Pi,U).$$",
+          "title": "Fu–Luo 的平方根退相干度量凸性猜想",
+          "value": "凸性若成立，在同一相互作用下，混合态的退相干量将不超过各分量退相干量的加权平均值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Shuangshuang Fu",
+          "Shunlong Luo"
+        ],
+        "locator": "§3, p. 10 of 20, unnumbered conjecture immediately after Proposition 3. See Eq. (27) on p. 10 for D, Eq. (17) on p. 7 for J, and Eqs. (18)–(22) on pp. 7–9 for the coupling, product initialization, and reduced dynamics.",
+        "path": "README.md",
+        "prior_credit": "Shuangshuang Fu and Shunlong Luo proposed the conjecture in 2021. TrureTuring supplied a formal refutation of the full claim with a four-dimensional system and a product environment.",
+        "revision": "fb21d1f15b4c8db2eb46ff87f7476976b1db6afc",
+        "sha256": "cdffda2f546f507e84368bbd02b8f69c8d693ae186dc6faf27ce80da63e52091"
+      },
+      "state": "preparing",
+      "target_digest": "d64462ab71fcd970e2eeaab964c1448d4f3c2ca420e18ccef38c310a81069a54"
+    }
+  }
 }
