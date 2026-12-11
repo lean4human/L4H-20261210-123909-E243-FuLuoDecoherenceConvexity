@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let the system have dimension $d$ and pointer basis $\\{|i\\rangle\\}_{i=1}^d$, with projectors $\\Pi_i=|i\\rangle\\langle i|$. The environment is $\\bigotimes_{i=1}^d H_{E_i}$, with arbitrary finite-dimensional factors",
+      "id": "pointer-and-environment-dimensions",
+      "lean_fragment": "abbrev FuLuoDecoherenceConvexity.EnvIdx {d : ℕ} (k : Fin d → ℕ) : Type :=\n  (l : Fin d) → Fin (k l)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A density matrix is positive semidefinite and has trace one.",
+      "id": "density-matrices",
+      "lean_fragment": "def FuLuoDecoherenceConvexity.DensityState (n : Type*) [Fintype n] [DecidableEq n] :=\n  {ρ : CStarMatrix n n ℂ // 0 ≤ ρ ∧ Matrix.trace ρ = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each $\\tau_i$ is a density matrix and each $U_i$ is unitary on $H_{E_i}$. Write $\\widehat U_i$ for $U_i$ tensored with the identities on all other factors. The controlled unitary $\\sum_i\\Pi_i\\otimes\\widehat U_i$ acts on the initial product of the system and environment states.",
+      "id": "local-detectors-and-coupling",
+      "lean_fragment": "noncomputable def FuLuoDecoherenceConvexity.liftE {d : ℕ} {k : Fin d → ℕ}\n    (i : Fin d) (Ui : Matrix (Fin (k i)) (Fin (k i)) ℂ) :\n    Matrix (FuLuoDecoherenceConvexity.EnvIdx k) (FuLuoDecoherenceConvexity.EnvIdx k) ℂ :=\n  fun x y => if ∀ l, l ≠ i → x l = y l then Ui (x i) (y i) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The environment is $\\bigotimes_{i=1}^d H_{E_i}$, with arbitrary finite-dimensional factors and initial product state $\\rho_E=\\bigotimes_{i=1}^d\\tau_i$.",
+      "id": "product-environment",
+      "lean_fragment": "noncomputable def FuLuoDecoherenceConvexity.rhoE {d : ℕ} {k : Fin d → ℕ}\n    (τ : (l : Fin d) → FuLuoDecoherenceConvexity.DensityState (Fin (k l))) :\n    Matrix (FuLuoDecoherenceConvexity.EnvIdx k) (FuLuoDecoherenceConvexity.EnvIdx k) ℂ :=\n  fun x y => ∏ l, (τ l).val (x l) (y l)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\Omega_{ij}=\\operatorname{tr}(\\widehat U_i\\rho_E\\widehat U_j^\\dagger)$",
+      "id": "overlap",
+      "lean_fragment": "noncomputable def FuLuoDecoherenceConvexity.omega {d : ℕ} {k : Fin d → ℕ}\n    (τ : (l : Fin d) → FuLuoDecoherenceConvexity.DensityState (Fin (k l)))\n    (U : (l : Fin d) → Matrix.unitaryGroup (Fin (k l)) ℂ) (i j : Fin d) : ℂ :=\n  (FuLuoDecoherenceConvexity.liftE i (U i : Matrix (Fin (k i)) (Fin (k i)) ℂ) *\n    FuLuoDecoherenceConvexity.rhoE τ *\n    (FuLuoDecoherenceConvexity.liftE j (U j : Matrix (Fin (k j)) (Fin (k j)) ℂ)).conjTranspose).trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In pointer coordinates the reduced system state is $\\rho\\circ\\Omega$, where $\\circ$ is entrywise multiplication",
+      "id": "reduced-state",
+      "lean_fragment": "noncomputable def FuLuoDecoherenceConvexity.finalState {d : ℕ} {k : Fin d → ℕ}\n    (τ : (l : Fin d) → FuLuoDecoherenceConvexity.DensityState (Fin (k l)))\n    (U : (l : Fin d) → Matrix.unitaryGroup (Fin (k l)) ℂ)\n    (ρ : Matrix (Fin d) (Fin d) ℂ) : Matrix (Fin d) (Fin d) ℂ :=\n  fun a b => ρ a b * FuLuoDecoherenceConvexity.omega τ U a b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $J(\\eta,\\Pi)=1+\\sum_{i=1}^d(\\langle i|\\sqrt{\\eta}|i\\rangle)^2$, using the positive square root.",
+      "id": "square-root-classicality",
+      "lean_fragment": "noncomputable def FuLuoDecoherenceConvexity.J {d : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  1 + ∑ i, (((CFC.sqrt ρ) i i) ^ 2).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$D(\\rho\\mid\\Pi,U)=J(\\rho\\circ\\Omega,\\Pi)-J(\\rho,\\Pi)$",
+      "id": "decoherence-difference",
+      "lean_fragment": "noncomputable def FuLuoDecoherenceConvexity.D {d : ℕ} {k : Fin d → ℕ}\n    (τ : (l : Fin d) → FuLuoDecoherenceConvexity.DensityState (Fin (k l)))\n    (U : (l : Fin d) → Matrix.unitaryGroup (Fin (k l)) ℂ)\n    (ρ : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  FuLuoDecoherenceConvexity.J (FuLuoDecoherenceConvexity.finalState τ U ρ) -\n    FuLuoDecoherenceConvexity.J ρ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every finite-dimensional setup described below, hold the pointer basis, product environment state, and local unitaries fixed. Is the Fu–Luo decoherence measure $D(\\rho\\mid\\Pi,U)=J(\\rho\\circ\\Omega,\\Pi)-J(\\rho,\\Pi)$ convex in the initial system density matrix $\\rho$? Equivalently, the conjecture asserts that for all system density matrices $\\rho,\\sigma$ and every real $t\\in[0,1]$,\n$$D(t\\rho+(1-t)\\sigma\\mid\\Pi,U)\\le tD(\\rho\\mid\\Pi,U)+(1-t)D(\\sigma\\mid\\Pi,U).$$",
+      "id": "convexity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (k : Fin d → ℕ) (τ : (l : Fin d) → FuLuoDecoherenceConvexity.DensityState (Fin (k l)))\n    (U : (l : Fin d) → Matrix.unitaryGroup (Fin (k l)) ℂ)\n    (ρ σ : FuLuoDecoherenceConvexity.DensityState (Fin d)) (t : ℝ),\n    0 ≤ t → t ≤ 1 →\n      FuLuoDecoherenceConvexity.D τ U (CStarMatrix.ofMatrix.symm (t • ρ.val + (1 - t) • σ.val)) ≤\n        t * FuLuoDecoherenceConvexity.D τ U (CStarMatrix.ofMatrix.symm ρ.val) +\n          (1 - t) * FuLuoDecoherenceConvexity.D τ U (CStarMatrix.ofMatrix.symm σ.val)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fb21d1f15b4c8db2eb46ff87f7476976b1db6afc",
+  "reading": {
+    "en": {
+      "contribution": "This target expresses the complete finite-dimensional Jensen inequality with explicit product environment factors, local unitary lifts, overlap trace, and positive square-root classicality. The fixed TrureTuring theorem provides a disproof of this universal claim.",
+      "credit": "Shuangshuang Fu and Shunlong Luo posed the conjecture in Entropy 23 (2021), 1594, §3, p. 10 after Proposition 3. The later formal refutation is credited to TrureTuring at revision 1161e97e2525bf5f234321685d4420c8c52f30a4, theorem FuLuoDecoherenceConvexityRefutation.result.",
+      "motivation": "The conjecture asks whether mixing initial system states gives decoherence at most the average of their individual decoherence values under the same detector interaction. It concerns the increase in square-root classicality from Eq. (27).",
+      "statement": "For every finite-dimensional setup described below, hold the pointer basis, product environment state, and local unitaries fixed. Is the Fu–Luo decoherence measure $D(\\rho\\mid\\Pi,U)=J(\\rho\\circ\\Omega,\\Pi)-J(\\rho,\\Pi)$ convex in the initial system density matrix $\\rho$? Equivalently, the conjecture asserts that for all system density matrices $\\rho,\\sigma$ and every real $t\\in[0,1]$,\n$$D(t\\rho+(1-t)\\sigma\\mid\\Pi,U)\\le tD(\\rho\\mid\\Pi,U)+(1-t)D(\\sigma\\mid\\Pi,U).$$",
+      "title": "Fu–Luo conjecture on convexity of the square-root decoherence measure"
+    },
+    "zh": {
+      "contribution": "冻结命题明确形式化有限维全称 Jensen 不等式，保留环境乘积态、局域酉算子提升、重叠矩阵的迹和正半定平方根经典性。固定 TrureTuring 声明提供该完整猜想的否证。",
+      "credit": "Shuangshuang Fu 与 Shunlong Luo 于 2021 年在 Entropy 23 卷第 1594 号文章第 10 页命题 3 后提出猜想。后续形式否证归于 TrureTuring 固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 的 FuLuoDecoherenceConvexityRefutation.result。",
+      "motivation": "猜想询问在固定探测相互作用下，系统初始态混合后的退相干量是否不超过各分量退相干量的加权平均值。这里的退相干量采用式 (27) 中平方根经典性增加量。",
+      "statement": "对下述每一种有限维设置，固定指针基、环境初始乘积态和各个局域酉算子。Fu–Luo 的退相干度量 $D(\\rho\\mid\\Pi,U)=J(\\rho\\circ\\Omega,\\Pi)-J(\\rho,\\Pi)$ 关于系统初始密度矩阵 $\\rho$ 是凸函数吗？等价地，猜想断言，对任意系统密度矩阵 $\\rho,\\sigma$ 与任意实数 $t\\in[0,1]$，\n$$D(t\\rho+(1-t)\\sigma\\mid\\Pi,U)\\le tD(\\rho\\mid\\Pi,U)+(1-t)D(\\sigma\\mid\\Pi,U).$$",
+      "title": "Fu–Luo 的平方根退相干度量凸性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-123909-E243-FuLuoDecoherenceConvexity",
+  "review_scope": {
+    "boundary_cases": "Zero dimensions admit no trace-one state. Unit local dimensions, singular density matrices, identical system inputs, all admissible overlap magnitudes including zero and one, and the endpoints t=0 and t=1 are included. The strict off-diagonal bound on p. 10 concerns iterated complete decoherence.",
+    "correspondence": {
+      "conclusion": "The complete conjecture is the universal convexity inequality D(tρ+(1-t)σ) ≤ tD(ρ)+(1-t)D(σ) for all density states and real 0 ≤ t ≤ 1.",
+      "correspondence": "Pointer coordinates encode rank-one projectors, dependent Fin coordinates encode tensor factors, the lift uses identities elsewhere, and the target trace and entrywise product implement the reduced channel. The square-root difference and Jensen inequality reproduce the original definitions and quantifiers.",
+      "definitions": "Eqs. (17)–(22) and (27) specify positive square-root classicality, the controlled local unitary coupling, the initial environment product, its overlap trace and the Hadamard update. Target lines 6–50 implement these expressions.",
+      "hypotheses": "All system and local spaces are finite dimensional, the pointer basis is orthonormal, both system inputs and every environment factor are density matrices, and each local detector is unitary. The same environment and detectors remain fixed when varying the input.",
+      "reviewer": "site-review-rWbu44UpL986Yr3i3JnNO5PXiQm1OehpKMdFQ9PuU0w",
+      "scope": "The target registers the source conjecture as an open question posed in 2021. The source proves Proposition 3 and separately convexity of the quadratic functional F in Proposition 4(b). The later TrureTuring theorem refutes the full D conjecture at the same scope.",
+      "source_statement": "The 2021 version of record states immediately after Proposition 3 on p. 10, “We conjecture that D (ρS |Π, U ) is convex in ρ. It seems that a proof may require some deep mathematics.” Eq. (27) fixes D."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses its CStarMatrix positive order, Matrix.trace, CFC.sqrt, unitaryGroup, finite products and real scalar multiplication. The reduced-state validity follows from the controlled unitary and partial-trace formula in the paper.",
+    "domains": "The variables range over arbitrary finite system dimension d, local dimensions k, local density states tau, unitaries U, system density states rho and sigma, and mixing weights in the closed real unit interval. Any orthonormal pointer basis may serve as the coordinate basis.",
+    "nonvacuity": "The identity local detectors and coordinate projectors provide admissible finite setups. The pinned archived theorem uses four system coordinates, four two-dimensional environment factors, two density inputs, and midpoint t=1/2.",
+    "preparer": "site-publication-fb21d1f15b4c8db2eb46ff87f7476976b1db6afc",
+    "reviewer": "site-review-rWbu44UpL986Yr3i3JnNO5PXiQm1OehpKMdFQ9PuU0w",
+    "source_sha256": "cdffda2f546f507e84368bbd02b8f69c8d693ae186dc6faf27ce80da63e52091",
+    "target_digest": "d64462ab71fcd970e2eeaab964c1448d4f3c2ca420e18ccef38c310a81069a54"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shuangshuang Fu",
+      "Shunlong Luo"
+    ],
+    "locator": "§3, p. 10 of 20, unnumbered conjecture immediately after Proposition 3. See Eq. (27) on p. 10 for D, Eq. (17) on p. 7 for J, and Eqs. (18)–(22) on pp. 7–9 for the coupling, product initialization, and reduced dynamics.",
+    "path": "README.md",
+    "prior_credit": "Shuangshuang Fu and Shunlong Luo proposed the conjecture in 2021. TrureTuring supplied a formal refutation of the full claim with a four-dimensional system and a product environment.",
+    "revision": "fb21d1f15b4c8db2eb46ff87f7476976b1db6afc",
+    "sha256": "cdffda2f546f507e84368bbd02b8f69c8d693ae186dc6faf27ce80da63e52091"
+  },
+  "source_digest": "cdffda2f546f507e84368bbd02b8f69c8d693ae186dc6faf27ce80da63e52091",
+  "sources": {
+    "README.md": {
+      "sha256": "cdffda2f546f507e84368bbd02b8f69c8d693ae186dc6faf27ce80da63e52091"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators CStarAlgebra ComplexOrder MatrixOrder\n\n/-- A density matrix is positive semidefinite with trace one. -/\ndef FuLuoDecoherenceConvexity.DensityState (n : Type*) [Fintype n] [DecidableEq n] :=\n  {ρ : CStarMatrix n n ℂ // 0 ≤ ρ ∧ Matrix.trace ρ = 1}\n\n/-- Equation (17) in the standard pointer basis. -/\nnoncomputable def FuLuoDecoherenceConvexity.J {d : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  1 + ∑ i, (((CFC.sqrt ρ) i i) ^ 2).re\n\n/-- Basis labels for the tensor product of the environment factors. -/\nabbrev FuLuoDecoherenceConvexity.EnvIdx {d : ℕ} (k : Fin d → ℕ) : Type :=\n  (l : Fin d) → Fin (k l)\n\n/-- Lift the local unitary for pointer i to the full environment. -/\nnoncomputable def FuLuoDecoherenceConvexity.liftE {d : ℕ} {k : Fin d → ℕ}\n    (i : Fin d) (Ui : Matrix (Fin (k i)) (Fin (k i)) ℂ) :\n    Matrix (FuLuoDecoherenceConvexity.EnvIdx k) (FuLuoDecoherenceConvexity.EnvIdx k) ℂ :=\n  fun x y => if ∀ l, l ≠ i → x l = y l then Ui (x i) (y i) else 0\n\n/-- Initial product state of the environment. -/\nnoncomputable def FuLuoDecoherenceConvexity.rhoE {d : ℕ} {k : Fin d → ℕ}\n    (τ : (l : Fin d) → FuLuoDecoherenceConvexity.DensityState (Fin (k l))) :\n    Matrix (FuLuoDecoherenceConvexity.EnvIdx k) (FuLuoDecoherenceConvexity.EnvIdx k) ℂ :=\n  fun x y => ∏ l, (τ l).val (x l) (y l)\n\n/-- Overlap from the trace in Equation (21). -/\nnoncomputable def FuLuoDecoherenceConvexity.omega {d : ℕ} {k : Fin d → ℕ}\n    (τ : (l : Fin d) → FuLuoDecoherenceConvexity.DensityState (Fin (k l)))\n    (U : (l : Fin d) → Matrix.unitaryGroup (Fin (k l)) ℂ) (i j : Fin d) : ℂ :=\n  (FuLuoDecoherenceConvexity.liftE i (U i : Matrix (Fin (k i)) (Fin (k i)) ℂ) *\n    FuLuoDecoherenceConvexity.rhoE τ *\n    (FuLuoDecoherenceConvexity.liftE j (U j : Matrix (Fin (k j)) (Fin (k j)) ℂ)).conjTranspose).trace\n\n/-- The Hadamard product giving the final system state in Equation (22). -/\nnoncomputable def FuLuoDecoherenceConvexity.finalState {d : ℕ} {k : Fin d → ℕ}\n    (τ : (l : Fin d) → FuLuoDecoherenceConvexity.DensityState (Fin (k l)))\n    (U : (l : Fin d) → Matrix.unitaryGroup (Fin (k l)) ℂ)\n    (ρ : Matrix (Fin d) (Fin d) ℂ) : Matrix (Fin d) (Fin d) ℂ :=\n  fun a b => ρ a b * FuLuoDecoherenceConvexity.omega τ U a b\n\n/-- The increase in square-root classicality in Equation (27). -/\nnoncomputable def FuLuoDecoherenceConvexity.D {d : ℕ} {k : Fin d → ℕ}\n    (τ : (l : Fin d) → FuLuoDecoherenceConvexity.DensityState (Fin (k l)))\n    (U : (l : Fin d) → Matrix.unitaryGroup (Fin (k l)) ℂ)\n    (ρ : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  FuLuoDecoherenceConvexity.J (FuLuoDecoherenceConvexity.finalState τ U ρ) -\n    FuLuoDecoherenceConvexity.J ρ\n\n/-- Fu and Luo's convexity conjecture after Proposition 3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (k : Fin d → ℕ) (τ : (l : Fin d) → FuLuoDecoherenceConvexity.DensityState (Fin (k l)))\n    (U : (l : Fin d) → Matrix.unitaryGroup (Fin (k l)) ℂ)\n    (ρ σ : FuLuoDecoherenceConvexity.DensityState (Fin d)) (t : ℝ),\n    0 ≤ t → t ≤ 1 →\n      FuLuoDecoherenceConvexity.D τ U (CStarMatrix.ofMatrix.symm (t • ρ.val + (1 - t) • σ.val)) ≤\n        t * FuLuoDecoherenceConvexity.D τ U (CStarMatrix.ofMatrix.symm ρ.val) +\n          (1 - t) * FuLuoDecoherenceConvexity.D τ U (CStarMatrix.ofMatrix.symm σ.val)\n",
+    "state": "preparing",
+    "target_digest": "d64462ab71fcd970e2eeaab964c1448d4f3c2ca420e18ccef38c310a81069a54"
+  },
+  "target_id": "proposition"
+}

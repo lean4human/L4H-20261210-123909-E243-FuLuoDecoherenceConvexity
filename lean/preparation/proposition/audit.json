@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A zero system dimension or a zero-dimensional environment factor cannot support a trace-one state, so those binders introduce no extra cases.",
+      "clause": "pointer-and-environment-dimensions",
+      "conclusion": "Each physical finite-dimensional setup can be expressed in these coordinates, so the target covers the conjecture for every pointer basis.",
+      "definitions": "The dependent product of Fin (k l) labels tensor basis vectors; Fin d labels the orthonormal pointer basis in system coordinates.",
+      "dependencies": "The coordinate description uses finite types and the tensor basis of finite-dimensional complex Hilbert spaces.",
+      "hypotheses": "The source restricts the system and each environment factor to finite dimension, with one factor for each pointer label.",
+      "nonvacuity": "Positive dimensions admit density states and local identities, for instance a one-dimensional setup is admissible.",
+      "quantifiers": "System dimension d and each local dimension k l are arbitrary natural numbers in the universal target.",
+      "scope_and_credit": "Fu and Luo, §3, p. 7 Eq. (18), pp. 7–8 description of the system and its d local detector factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank-deficient pure states and arbitrary mixed states are allowed. Empty matrices have trace zero and cannot inhabit this subtype.",
+      "clause": "density-matrices",
+      "conclusion": "The subtype precisely restricts the quantified matrix variables to physical density states used in the source.",
+      "definitions": "The CStarMatrix subtype imposes matrix positivity and complex trace equal to one, which are the two density matrix conditions.",
+      "dependencies": "Mathlib CStarMatrix and MatrixOrder supply the positive order and Matrix.trace; the source uses density matrices throughout.",
+      "hypotheses": "Positive semidefiniteness permits singular matrices and enforces Hermitian positivity without an extra full-rank assumption.",
+      "nonvacuity": "For each nonzero dimension the rank-one coordinate projector is positive semidefinite with trace one.",
+      "quantifiers": "Both input system states and each environment factor range over all density matrices of their respective finite sizes.",
+      "scope_and_credit": "Density-state meaning from §2 and §3, p. 8 Eq. (19), as stated explicitly in the frozen assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identity and phase-only detectors remain permitted, and one-dimensional factors are legitimate unitary spaces.",
+      "clause": "local-detectors-and-coupling",
+      "conclusion": "The controlled sum reduces to the overlap trace and entrywise update in lines 30–42, as derived in source Eqs. (20)–(22).",
+      "definitions": "liftE inserts that local matrix entry when every other tensor-basis coordinate agrees, which is multiplication by identities on the other factors.",
+      "dependencies": "Finite dependent coordinates implement the tensor identity factors; Matrix.unitaryGroup enforces unitarity of local operators.",
+      "hypotheses": "The target binds U in Matrix.unitaryGroup for every factor at lines 31–32 and 55, matching the unitary requirement.",
+      "nonvacuity": "Every nonzero finite factor has the identity unitary and arbitrary valid unitary matrices can be chosen independently.",
+      "quantifiers": "Each pointer index i has an independently chosen unitary on its own local factor, with arbitrary local dimensions.",
+      "scope_and_credit": "Fu and Luo, §3 Eq. (18) and pp. 8–9 Eqs. (20)–(22), derive the controlled interaction and its reduced action.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pure factors, mixed factors and factors of dimension one are included, along with rank-deficient product states.",
+      "clause": "product-environment",
+      "conclusion": "The resulting matrix is precisely the environment product density matrix needed for the overlap formula.",
+      "definitions": "rhoE gives each tensor matrix entry as the finite product of the corresponding entries of all tau l.",
+      "dependencies": "EnvIdx identifies tensor coordinates, and the finite product is the matrix representation of a tensor product.",
+      "hypotheses": "The input is the tensor product of the independently initialized environment factors, as assumed before Eq. (19).",
+      "nonvacuity": "Choosing any nonzero dimensions and rank-one basis projectors produces an actual product density state.",
+      "quantifiers": "A density factor tau l is quantified for every index l, and no condition equates the local factors or their dimensions.",
+      "scope_and_credit": "Fu and Luo, §3, p. 8 lines 501–506 and Figure 1 specify the initial environment and system product.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Diagonal overlap is one, while off-diagonal overlaps may attain magnitude one or zero under admissible detector choices.",
+      "clause": "overlap",
+      "conclusion": "The index order and conjugate transpose agree exactly with Eq. (21) and the formula following Eq. (22).",
+      "definitions": "omega is the trace of the product of the i-th lifted unitary, rhoE tau and the conjugate transpose of the j-th lifted unitary.",
+      "dependencies": "Matrix multiplication, conjugate transpose, trace, liftE and rhoE implement the finite-dimensional overlap formula.",
+      "hypotheses": "The local U family is unitary and rhoE is the initial product density matrix, so the source overlap is well defined.",
+      "nonvacuity": "Identity detectors give the all-ones overlap matrix, and nontrivial choices are allowed throughout the same domain.",
+      "quantifiers": "For each pair i and j of system basis labels, omega is computed from the same tau and U families.",
+      "scope_and_credit": "Fu and Luo, §3 Eq. (21), p. 8 and the definition after Eq. (22), p. 9, establish this expression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The update preserves pointer populations and permits both identity evolution and partial or complete dephasing.",
+      "clause": "reduced-state",
+      "conclusion": "The formula equals the reduced system state after controlled interaction and tracing out the environment, by Eq. (22).",
+      "definitions": "The lambda a b in finalState is the Hadamard matrix product of the input and the overlap matrix.",
+      "dependencies": "The source identifies the overlap as a positive semidefinite Gram matrix with unit diagonal, so the reduced state remains a density matrix.",
+      "hypotheses": "The input rho is supplied by a density state and the overlap is generated by the fixed product environment and unitary family.",
+      "nonvacuity": "For identity local detectors the entrywise multiplier is one everywhere and hence the update is the input matrix itself.",
+      "quantifiers": "For every pair of basis coordinates a and b, finalState multiplies the corresponding rho entry by the fixed overlap entry.",
+      "scope_and_credit": "Fu and Luo, §3, p. 9 Eq. (22) and the adjoining text establish the Hadamard product reduction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive square root exists also for singular states, and diagonal density matrices have classicality two.",
+      "clause": "square-root-classicality",
+      "conclusion": "The real part therefore yields the real scalar in Eq. (17), including the constant one and the squared bra-ket.",
+      "definitions": "J is one plus the sum of real parts of squared diagonal entries of the positive matrix square root.",
+      "dependencies": "Mathlib CFC.sqrt supplies the matrix square root and the finite sum and Complex.re express the real classicality value.",
+      "hypotheses": "The initial and reduced states are positive semidefinite trace-one matrices, so the square root is the positive one and its diagonal entries are real.",
+      "nonvacuity": "A rank-one basis projector is an admissible eta and evaluates the displayed sum using real diagonal entries.",
+      "quantifiers": "For every system density matrix eta the sum traverses every pointer coordinate precisely once.",
+      "scope_and_credit": "Fu and Luo, §3, p. 7 Eq. (17) specialize the earlier classicality functional to the pointer projectors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the interaction leaves the input state unchanged, the two J terms agree and the measure is zero.",
+      "clause": "decoherence-difference",
+      "conclusion": "The sign and the order of the two terms are exactly the increase in classicality specified in Eq. (27).",
+      "definitions": "The definition subtracts J of the original input from J of finalState tau U rho, using the same coordinate basis.",
+      "dependencies": "D composes J with finalState and subtracts the initial J, following Eqs. (17), (22) and (27).",
+      "hypotheses": "Both arguments of J are density matrices under the stipulated dynamics, and the same J is used for each.",
+      "nonvacuity": "The identity detector family gives valid inputs with zero decoherence, while the archived disproof uses an admissible partial-dephasing instance.",
+      "quantifiers": "D takes any system density input with one environment-state and detector family held fixed.",
+      "scope_and_credit": "Fu and Luo, §3, p. 10 Eq. (27), define D. Eq. (28) prints a reversed monotonicity inequality but Eq. (27) is explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t=0 or t=1 the inequality is equality, and equal input states also give equality. Singular and mixed states are allowed.",
+      "clause": "convexity",
+      "conclusion": "The measure of t times rho plus (1-t) times sigma is at most the weighted sum of the two measures, with the correct less-than-or-equal sign.",
+      "definitions": "Convexity is the Jensen inequality for the real-valued function D on the convex set of density matrices, with the same setup in each term.",
+      "dependencies": "CStarMatrix.ofMatrix.symm converts matrix representations, real scalar multiplication forms the mixture, and the D definitions coincide with the source.",
+      "hypotheses": "The implications 0 <= t and t <= 1 exactly enforce the closed mixing interval, and the typed inputs are positive semidefinite with trace one.",
+      "nonvacuity": "The archived theorem instantiates d=4, each local dimension two and t=1/2, giving admissible inputs for the full quantifier domain.",
+      "quantifiers": "For every d, k, product factor family tau and local unitary family U, all system density states rho and sigma and all real t are quantified.",
+      "scope_and_credit": "Fu and Luo proposed the unnumbered conjecture after Proposition 3, p. 10 in 2021. TrureTuring result at the fixed revision negates the full claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9177c201d84ee3acdb6bf55c6e1d353bc52f9a2aa2bbf530ce92c506ab23c5a3",
+  "repository": "lean4human/L4H-20261210-123909-E243-FuLuoDecoherenceConvexity",
+  "reviewer_operation": "site-review-rWbu44UpL986Yr3i3JnNO5PXiQm1OehpKMdFQ9PuU0w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The version of record, DOI 10.3390/e23121594, explicitly poses one precise convexity conjecture for D immediately after Proposition 3 in §3. The complete source setup is taken from Eqs. (17)–(22) and (27). Proposition 4(b) proves convexity of the separate F functional. Section 5 supplies two-path formulas and visibility monotonicity. Sections 1, 4, 5 and 6 also discuss extensions and comparisons, without a fixed mathematical claim comparable to the D conjecture. The frozen README includes all required domains, the product hypothesis, square-root difference, and universal Jensen inequality, all anchored to the target. The original paper leaves this conjecture open and the registered later theorem negates the entire claim.",
+  "source_digest": "cdffda2f546f507e84368bbd02b8f69c8d693ae186dc6faf27ce80da63e52091",
+  "target_id": "proposition"
+}

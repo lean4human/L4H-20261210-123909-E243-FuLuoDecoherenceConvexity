@@ -24,6 +24,30 @@
           "value": "凸性若成立，在同一相互作用下，混合态的退相干量将不超过各分量退相干量的加权平均值。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero dimensions admit no trace-one state. Unit local dimensions, singular density matrices, identical system inputs, all admissible overlap magnitudes including zero and one, and the endpoints t=0 and t=1 are included. The strict off-diagonal bound on p. 10 concerns iterated complete decoherence.",
+        "correspondence": {
+          "conclusion": "The complete conjecture is the universal convexity inequality D(tρ+(1-t)σ) ≤ tD(ρ)+(1-t)D(σ) for all density states and real 0 ≤ t ≤ 1.",
+          "correspondence": "Pointer coordinates encode rank-one projectors, dependent Fin coordinates encode tensor factors, the lift uses identities elsewhere, and the target trace and entrywise product implement the reduced channel. The square-root difference and Jensen inequality reproduce the original definitions and quantifiers.",
+          "definitions": "Eqs. (17)–(22) and (27) specify positive square-root classicality, the controlled local unitary coupling, the initial environment product, its overlap trace and the Hadamard update. Target lines 6–50 implement these expressions.",
+          "hypotheses": "All system and local spaces are finite dimensional, the pointer basis is orthonormal, both system inputs and every environment factor are density matrices, and each local detector is unitary. The same environment and detectors remain fixed when varying the input.",
+          "reviewer": "site-review-rWbu44UpL986Yr3i3JnNO5PXiQm1OehpKMdFQ9PuU0w",
+          "scope": "The target registers the source conjecture as an open question posed in 2021. The source proves Proposition 3 and separately convexity of the quadratic functional F in Proposition 4(b). The later TrureTuring theorem refutes the full D conjecture at the same scope.",
+          "source_statement": "The 2021 version of record states immediately after Proposition 3 on p. 10, “We conjecture that D (ρS |Π, U ) is convex in ρ. It seems that a proof may require some deep mathematics.” Eq. (27) fixes D."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses its CStarMatrix positive order, Matrix.trace, CFC.sqrt, unitaryGroup, finite products and real scalar multiplication. The reduced-state validity follows from the controlled unitary and partial-trace formula in the paper.",
+        "domains": "The variables range over arbitrary finite system dimension d, local dimensions k, local density states tau, unitaries U, system density states rho and sigma, and mixing weights in the closed real unit interval. Any orthonormal pointer basis may serve as the coordinate basis.",
+        "evidence": {
+          "audit_sha256": "21427c5d863b9665473bb5276cffd6157ddfcfd432397875cb08e4b624874832",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9177c201d84ee3acdb6bf55c6e1d353bc52f9a2aa2bbf530ce92c506ab23c5a3"
+        },
+        "nonvacuity": "The identity local detectors and coordinate projectors provide admissible finite setups. The pinned archived theorem uses four system coordinates, four two-dimensional environment factors, two density inputs, and midpoint t=1/2.",
+        "preparer": "site-publication-fb21d1f15b4c8db2eb46ff87f7476976b1db6afc",
+        "reviewer": "site-review-rWbu44UpL986Yr3i3JnNO5PXiQm1OehpKMdFQ9PuU0w",
+        "source_sha256": "cdffda2f546f507e84368bbd02b8f69c8d693ae186dc6faf27ce80da63e52091",
+        "target_digest": "d64462ab71fcd970e2eeaab964c1448d4f3c2ca420e18ccef38c310a81069a54"
+      },
       "source": {
         "authors": [
           "Shuangshuang Fu",
@@ -35,7 +59,7 @@
         "revision": "fb21d1f15b4c8db2eb46ff87f7476976b1db6afc",
         "sha256": "cdffda2f546f507e84368bbd02b8f69c8d693ae186dc6faf27ce80da63e52091"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d64462ab71fcd970e2eeaab964c1448d4f3c2ca420e18ccef38c310a81069a54"
     }
   }
